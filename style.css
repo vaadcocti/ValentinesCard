@@ -1,0 +1,246 @@
+body{
+margin:0;
+font-family: Georgia, Palatino, serif;
+height:100vh;
+overflow:hidden;
+
+background: linear-gradient(135deg,
+#ffeef8,
+#ffe0f0,
+#ffd4eb,
+#ffc8e6,
+#ffb8e0);
+}
+
+/* Containers */
+
+#sparkle-container,
+#heart-container,
+#confetti-container,
+#explosion-container{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+pointer-events:none;
+overflow:hidden;
+}
+
+.card{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+max-width:600px;
+width:90%;
+
+/* transparence réelle */
+background: rgba(255, 255, 255, 0.25);
+
+/* blur glassmorphism */
+backdrop-filter: blur(15px);
+-webkit-backdrop-filter: blur(15px);
+
+border-radius:30px;
+border:3px solid rgba(255,182,193,0.4);
+
+padding:60px 50px;
+text-align:center;
+
+box-shadow:0 0 60px rgba(255,105,180,0.4);
+overflow:hidden;
+}
+
+/* shimmer */
+
+.card::before{
+content:"";
+position:absolute;
+top:0%;
+left:0%;
+width:0%;
+height:0%;
+background:linear-gradient(45deg, transparent, rgba(255,215,0,0.4), transparent);
+animation: shimmer 3s linear infinite;
+}
+
+@keyframes shimmer{
+0%{transform:translateX(-100%)}
+100%{transform:translateX(100%)}
+}
+
+/* TITLES */
+
+.title{
+font-size:3em;
+font-weight:bold;
+background:linear-gradient(#ff69b4,#ff1493,#ff69b4);
+-webkit-background-clip:text;
+color:transparent;
+margin-bottom:30px;
+}
+
+.question{
+font-size:1.8em;
+color:#ff1493;
+margin:30px 0;
+}
+
+/* HEARTBEAT */
+
+.heartbeat{
+font-size:4em;
+animation: heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat{
+0%,100%{transform:scale(1)}
+25%{transform:scale(1.1)}
+50%{transform:scale(1)}
+75%{transform:scale(1.1)}
+}
+
+/* BUTTONS */
+
+.buttons{
+display:flex;
+gap:30px;
+justify-content:center;
+flex-wrap:wrap;
+}
+
+button{
+border:none;
+border-radius:50px;
+font-size:1.3em;
+padding:18px 45px;
+cursor:pointer;
+transition:0.3s;
+}
+
+.yes-btn{
+background:linear-gradient(#ff69b4,#ff1493);
+color:white;
+box-shadow:0 5px 20px rgba(0,0,0,0.2);
+position:relative;
+}
+
+.yes-btn:hover{
+transform:scale(1.15);
+box-shadow:0 10px 30px rgba(255,105,180,0.6);
+}
+
+.sparkle{
+position:absolute;
+top:-5px;
+right:-10px;
+opacity:0;
+animation: sparkleBtn 2s infinite;
+}
+
+@keyframes sparkleBtn{
+50%{opacity:1; transform:scale(1.5)}
+}
+
+/* NO BUTTON */
+
+.no-btn{
+background:linear-gradient(#ffc0cb,#ffb6c1);
+color:#ff1493;
+}
+
+/* SUCCESS */
+
+.success{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%) scale(0.5);
+opacity:0;
+text-align:center;
+color:#ff1493;
+}
+
+.success.show{
+animation: pop 0.8s forwards;
+}
+
+@keyframes pop{
+to{
+transform:translate(-50%,-50%) scale(1);
+opacity:1;
+}
+}
+
+/* SPARKLES */
+
+.sparkle-star{
+position:absolute;
+width:8px;
+height:8px;
+background:radial-gradient(#ffd700,#ffed4e,transparent);
+animation:spark 3s forwards;
+}
+
+@keyframes spark{
+0%{opacity:0; transform:scale(0)}
+50%{opacity:1; transform:scale(1) translateY(-20px)}
+100%{opacity:0}
+}
+
+/* FLOATING HEARTS */
+
+.float-heart{
+position:absolute;
+font-size:20px;
+opacity:0.6;
+animation: floatHeart linear forwards;
+}
+
+@keyframes floatHeart{
+0%{transform:translateY(100vh) rotate(0deg); opacity:0.6}
+50%{opacity:0.8}
+100%{transform:translateY(-10vh) rotate(360deg); opacity:0}
+}
+
+/* CONFETTI */
+
+.confetti{
+position:absolute;
+animation: fall linear forwards;
+}
+
+@keyframes fall{
+to{
+transform:translateY(110vh) rotate(720deg);
+opacity:0;
+}
+}
+
+/* EXPLOSION HEARTS */
+
+.explosion-heart{
+position:absolute;
+font-size:30px;
+animation: explode 1.5s forwards;
+}
+
+@keyframes explode{
+to{
+transform:translate(var(--x), var(--y)) scale(0);
+opacity:0;
+}
+}
+
+/* MOBILE */
+
+@media(max-width:600px){
+
+.title{font-size:2em}
+.question{font-size:1.4em}
+.card{padding:40px 30px}
+button{font-size:1.1em;padding:15px 35px}
+.buttons{gap:15px}
+
+}
